@@ -444,7 +444,7 @@ html.js.motore-ko #nomotore{display:block}
 <div class="card"><ul class="limiti" id="limiti"></ul></div>
 
 <div class="foot">
-  <strong>Fonte.</strong> Vrints C, Andreotti F, Koskinas KC, Rossello X, et al. <em>2024 ESC Guidelines for the management of chronic coronary syndromes.</em> Eur Heart J 2024;45:3415–3537 — § 5.2 (pp. 3479–3485): endotipi (p. 3479), Fig. 12 (p. 3480), soglie di CFR, IMR, HMR e MRR (pp. 3480–3481), criteri dello spasmo (p. 3482), Fig. 13 (p. 3482), Fig. 14 (p. 3483), Fig. 15 (p. 3484), Recommendation Table 25 (p. 3485); FFR e iFR (p. 3446, Recommendation Table 12, p. 3447); IMR (p. 3447). Testo riformulato, nessun passo della fonte riprodotto.<br>
+  <strong>Fonte.</strong> Vrints C, Andreotti F, Koskinas KC, Rossello X, et al. <em>2024 ESC Guidelines for the management of chronic coronary syndromes.</em> Eur Heart J 2024;45:3415–3537 — § 5.2 (pp. 3479–3485): endotipi (p. 3479), Fig. 12 (p. 3480), soglie di CFR, IMR, HMR e MRR (pp. 3480–3481), criteri dello spasmo (p. 3482), Fig. 13 (p. 3482), Fig. 14 (p. 3483), Fig. 15 (p. 3484), Recommendation Table 25 (p. 3485); FFR e iFR (p. 3446, Recommendation Table 12, p. 3447); IMR (p. 3447). Solo per rene, fegato e controindicazioni della ranolazina e per indicazione, dose, rene e controindicazioni della trimetazidina: il Supplementary data (p. 7), la scheda tecnica di ranolazina (EMA, testo aggiornato l'11/08/2022, § 4.2–4.4) e quella di trimetazidina (AIFA, compresse da 20 mg, documento reso disponibile il 05/04/2023, § 4.1–4.4), lette il 25/12/2026. Per la frequenza da cui si comincia, il rene, il fegato e le controindicazioni dell'ivabradina: la sua scheda tecnica (EMA, § 4.2 e 4.3), letta il 25/12/2026; accanto, <em>2026 ESC Guidelines for the management of cardiovascular disease and chronic kidney disease</em> (Eur Heart J 2026, edizione anticipata, Rec. Table 20, p. 50). Testo riformulato, nessun passo della fonte riprodotto.<br>
   <strong>Strumento personale di studio e di consultazione.</strong> Non è un dispositivo medico validato e non sostituisce il giudizio clinico, il referto di chi ha eseguito il test né la scheda tecnica dei farmaci.
 </div>
 
@@ -488,9 +488,19 @@ html.js.motore-ko #nomotore{display:block}
   /* Terapia per endotipo: Fig. 15 (p. 3484) per le molecole, Rec. Table 25
      (p. 3485) per le classi, testo pp. 3483–3484. La fonte non da' dosi
      orali, tranne il diltiazem ad alte dosi nella VSA severa (p. 3483), e
-     non dice nulla del rene: DA VERIFICARE accanto a ciascuno. */
+     non dice nulla del rene: DA VERIFICARE accanto a ciascuno. Fanno eccezione
+     ranolazina, trimetazidina e ivabradina, col rene della scheda tecnica di ciascuna (EMA, § 4.2-4.4;
+     AIFA, compresse da 20 mg, 05/04/2023, § 4.1-4.4; EMA, § 4.2-4.3) e le stesse parole del Tool
+     Antianginosi: decisioni del medico, 25/12/2026. Lo strumento non chiede clearance, fegato ne'
+     frequenza, e per questo le soglie stanno scritte nella riga: una casella vuota si leggerebbe
+     «normale». */
   var DV = "DA VERIFICARE";
   var RENE = "la fonte non lo indica — " + DV;
+  var RENE_RAN = "controindicata con clearance della creatinina &lt;30 mL/min; fra 30 e 80 la dose va aggiustata con attenzione, e la scheda non scrive quale — " + DV + ". Fegato: controindicata con insufficienza moderata o severa; se è lieve, la dose va aggiustata con attenzione. Clearance e fegato qui non si chiedono: vanno guardati prima di darla <span class='pg' style='white-space:normal'>scheda tecnica di ranolazina, EMA, § 4.2 e 4.3</span>";
+  var DOSE_IVA = "dose: <span class='dv'>" + DV + "</span>. <b>Non si inizia con una frequenza a riposo sotto 70 bpm</b>: la frequenza qui non si chiede, va guardata prima di darla <span class='pg' style='white-space:normal'>scheda tecnica di ivabradina, EMA, § 4.3</span>";
+  var RENE_IVA = "la dose non cambia con una clearance della creatinina sopra 15 mL/min; sotto 15 non ci sono dati, e serve prudenza. Fegato: controindicata se l'insufficienza è grave, con cautela se è moderata, dose invariata se è lieve <span class='pg' style='white-space:normal'>scheda tecnica di ivabradina, EMA, § 4.2 e 4.3</span>";
+  var RENE_TMZ = "controindicata con clearance della creatinina &lt;30 mL/min; fra 30 e 60, 20 mg ×2/die invece di ×3. La clearance qui non si chiede: va guardata prima di darla <span class='pg' style='white-space:normal'>scheda tecnica di trimetazidina, AIFA, § 4.2 e 4.3</span>. La ESC 2026 su cuore e rene la considera solo con un eGFR sopra 30, in aggiunta a beta-bloccante e/o calcio-antagonista: classe IIb, livello C <span class='pg' style='white-space:normal'>Rec. Table 20, p. 50</span>";
+  var DOSE_TMZ = "20 mg ×3/die, ai pasti, con una clearance oltre 60 mL/min; fra 30 e 60, 20 mg ×2/die, mattino e sera; sotto 30 nessuna. La linea guida non dà la dose: è della scheda tecnica <span class='pg' style='white-space:normal'>AIFA, § 4.2 e 4.3</span>";
   var TERAPIA = {
     endo: [
       { f:"ACE-inibitore", cor:"IIa", loe:"B", per:"controllo dei sintomi", src:"Rec. Table 25, p. 3485; Fig. 15, p. 3484" },
@@ -499,9 +509,9 @@ html.js.motore-ko #nomotore{display:block}
     vasodil: [
       { f:"Beta-bloccante", cor:"IIa", loe:"B", gruppo:true, per:"prevenire l'ischemia da domanda", src:"Fig. 15, p. 3484 · classe: Rec. Table 25, p. 3485" },
       { f:"Calcio-antagonista", cor:"IIa", loe:"B", gruppo:true, per:"prevenire l'ischemia da domanda; l'amlodipina ha migliorato il tempo d'esercizio (p. 3483)", src:"Fig. 15, p. 3484 · classe: Rec. Table 25, p. 3485" },
-      { f:"Ranolazina", cor:"IIa", loe:"B", gruppo:true, per:"prevenire l'ischemia da domanda; ha migliorato il tempo d'esercizio (p. 3483)", src:"Fig. 15, p. 3484 · classe: Rec. Table 25, p. 3485" },
-      { f:"Trimetazidina", cor:"IIa", loe:"B", gruppo:true, per:"prevenire l'ischemia da domanda", src:"Fig. 15, p. 3484 · classe: Rec. Table 25, p. 3485" },
-      { f:"Ivabradina", cor:"IIa", loe:"B", gruppo:true, per:"prevenire l'ischemia da domanda", src:"Fig. 15, p. 3484 · classe: Rec. Table 25, p. 3485" }
+      { f:"Ranolazina", cor:"IIa", loe:"B", gruppo:true, evita:"ran", rene:RENE_RAN, per:"prevenire l'ischemia da domanda; ha migliorato il tempo d'esercizio (p. 3483)", src:"Fig. 15, p. 3484 · classe: Rec. Table 25, p. 3485" },
+      { f:"Trimetazidina", cor:"IIa", loe:"B", gruppo:true, evita:"tmz", rene:RENE_TMZ, dose:DOSE_TMZ, per:"prevenire l'ischemia da domanda", src:"Fig. 15, p. 3484 · classe: Rec. Table 25, p. 3485" },
+      { f:"Ivabradina", cor:"IIa", loe:"B", gruppo:true, evita:"iva", rene:RENE_IVA, dose:DOSE_IVA, per:"prevenire l'ischemia da domanda", src:"Fig. 15, p. 3484 · classe: Rec. Table 25, p. 3485" }
     ],
     vsaEpi: [
       { f:"Calcio-antagonista", cor:"I", loe:"A", isolata:true, per:"prima linea: sintomi, ischemia e complicanze potenzialmente fatali", src:"Rec. Table 25, p. 3485; p. 3483" },
@@ -509,13 +519,13 @@ html.js.motore-ko #nomotore{display:block}
       { f:"Nicorandil", cor:null, clNota:"nessuna classe nella Rec. Table 25", per:"alternativa possibile; effetti collaterali frequenti", src:"Fig. 15, p. 3484; p. 3483" },
       { f:"Diltiazem ad alte dosi", cor:null, clNota:"indicazione del testo, senza classe", per:"VSA severa; in alternativa un calcio-antagonista non diidropiridinico con uno diidropiridinico (per esempio amlodipina)",
         dose:"<b>2 × 200 mg/die</b> o più, fino a <b>960 mg/die</b>, nella VSA severa <span class='pg'>p. 3483</span> · dose d'avvio: <span class='dv'>" + DV + "</span>", src:"p. 3483" },
-      { f:"Ranolazina", cor:null, clNota:"senza classe", per:"si può aggiungere alla prima linea", src:"pp. 3483–3484" }
+      { f:"Ranolazina", cor:null, clNota:"senza classe", evita:"ran", rene:RENE_RAN, per:"si può aggiungere alla prima linea", src:"pp. 3483–3484" }
     ],
     vsaMicro: [
       { f:"Calcio-antagonista", cor:"I", loe:"A", isolata:true, sede:true, per:"prima linea da considerare anche nello spasmo microvascolare (p. 3483)", src:"p. 3483; Rec. Table 25, p. 3485; Fig. 15, p. 3484" },
       { f:"Secondo calcio-antagonista", cor:null, clNota:"nessuna classe", per:"in aggiunta al primo; nella VSA severa un non diidropiridinico con un diidropiridinico (p. 3483)", src:"Fig. 15, p. 3484" },
       { f:"Nitrati", cor:"IIa", loe:"B", isolata:true, sede:true, per:"prevenire le recidive", src:"Fig. 15, p. 3484; Rec. Table 25, p. 3485" },
-      { f:"Ranolazina", cor:null, clNota:"senza classe", per:"si può aggiungere alla prima linea", src:"pp. 3483–3484" }
+      { f:"Ranolazina", cor:null, clNota:"senza classe", evita:"ran", rene:RENE_RAN, per:"si può aggiungere alla prima linea", src:"pp. 3483–3484" }
     ],
     vsaInd: [
       { f:"Calcio-antagonista", cor:null, clNota:"la classe dipende dalla sede, ancora da definire", per:"prima linea da considerare nello spasmo epicardico come in quello microvascolare", src:"p. 3483" }
@@ -702,10 +712,13 @@ html.js.motore-ko #nomotore{display:block}
   var NOTE = {
     gruppo: "La Rec. Table 25 dà la IIa B al gruppo degli antianginosi che prevengono l'ischemia da domanda, senza nominarli (p. 3485); le molecole vengono dalla Fig. 15 (p. 3484). La tabella delle raccomandazioni nuove scrive invece «beta-bloccanti» (p. 3429).",
     isolata: "I A e IIa B sono le classi dell'angina vasospastica isolata (p. 3485): qui gli endotipi sono sovrapposti, e per la combinazione la classe è IIb B (v).",
-    sede: "La Rec. Table 25 dice «angina vasospastica» senza distinguere la sede (p. 3485); il testo mette i calcio-antagonisti in prima linea sia nello spasmo epicardico sia in quello microvascolare (p. 3483)."
+    sede: "La Rec. Table 25 dice «angina vasospastica» senza distinguere la sede (p. 3485); il testo mette i calcio-antagonisti in prima linea sia nello spasmo epicardico sia in quello microvascolare (p. 3483).",
+    ran: "Ranolazina: da evitare con un forte inibitore del CYP3A4, con un antiaritmico di classe I o III diverso dall'amiodarone e con un induttore del CYP3A4 (ESC 2024, Suppl. p. 7; scheda tecnica di ranolazina, EMA, § 4.3 e 4.4).",
+    tmz: "Trimetazidina: da evitare con la malattia di Parkinson o un disturbo del movimento: tremore, rigidità, disturbi della marcia, gambe senza riposo (ESC 2024, Suppl. p. 7; scheda tecnica di trimetazidina, AIFA, § 4.3). La scheda tecnica la indica solo in aggiunta, quando le terapie di prima linea non bastano o non sono tollerate, e non per la terapia a lungo termine, senza dire quanto dura; la controindica in gravidanza e in allattamento. La classe della ESC 2024 non cambia (scheda tecnica di trimetazidina, AIFA, § 4.1, 4.3 e 4.4).",
+    iva: "Ivabradina: controindicata con una frequenza a riposo sotto 70 bpm prima di cominciare, con un forte inibitore del CYP3A4, con diltiazem o verapamil, con PA sotto 90/50 mmHg, insufficienza epatica grave, malattia del nodo del seno, blocco seno-atriale, blocco AV di terzo grado, frequenza imposta solo dal pacemaker, shock cardiogeno, infarto miocardico acuto, angina instabile, scompenso acuto o instabile, in gravidanza, in allattamento e nelle donne in età fertile senza contraccezione (scheda tecnica di ivabradina, EMA, § 4.3)."
   };
   function terapia(id, isolata) {
-    var base = TERAPIA[id] || [], righe = [], note = [], lettere = "abc", visti = {};
+    var base = TERAPIA[id] || [], righe = [], note = [], lettere = "abcde", visti = {};
     function richiamo(chiave) {
       if (!visti[chiave]) { visti[chiave] = lettere.charAt(note.length); note.push({ l:visti[chiave], t:NOTE[chiave] }); }
       return visti[chiave];
@@ -715,7 +728,8 @@ html.js.motore-ko #nomotore{display:block}
       if (t.gruppo) { nota = "classe del gruppo"; sup.push(richiamo("gruppo")); }
       if (t.isolata && !isolata) { nota = "classe della forma isolata"; sup.push(richiamo("isolata")); }
       if (t.sede) { nota = (nota ? nota + "; " : "") + "sede non distinta"; sup.push(richiamo("sede")); }
-      righe.push({ f:t.f, cor:t.cor, loe:t.loe || null, clNota:nota, sup:sup, per:t.per, dose:t.dose || null, rene:RENE, src:t.src });
+      if (t.evita) sup.push(richiamo(t.evita));
+      righe.push({ f:t.f, cor:t.cor, loe:t.loe || null, clNota:nota, sup:sup, per:t.per, dose:t.dose || null, rene:t.rene || RENE, src:t.src });
     }
     return { righe:righe, note:note };
   }
@@ -901,7 +915,7 @@ html.js.motore-ko #nomotore{display:block}
         h += tabellaTerapia(terapia("comb", false));
       }
       if (haCcb) h += nota("", "<b>Diltiazem e verapamil</b> aumentano gli eventi da scompenso nell'HFrEF e vi sono controindicati" + pgs("p. 3478") + "." + (haIva ? " L'<b>ivabradina</b> non si associa a diltiazem o verapamil" + pgs("p. 3460") + "." : ""));
-      h += nota("info", "Nessuna dose orale nella fonte, tranne il diltiazem ad alte dosi nella VSA severa: accanto a ogni farmaco <b>dose e rene restano " + DV + "</b> sulla scheda tecnica.");
+      h += nota("info", "Nessuna dose orale nella fonte, tranne il diltiazem ad alte dosi nella VSA severa: accanto a ogni farmaco <b>dose e rene restano " + DV + "</b> sulla scheda tecnica, tranne il rene di ranolazina, trimetazidina e ivabradina e la dose della trimetazidina, che vengono già da lì.");
     } else if (r.equivoca) {
       h += nota("", "<b>Risposta equivoca:</b> la fonte non indica una terapia propria. Restano stile di vita e fattori di rischio" + pgs("Fig. 15, p. 3484") + ". Con la guida Doppler, il tempo di recupero del flusso dopo l'acetilcolina, segno di ischemia, aiuta nei risultati equivoci" + pgs("p. 3481") + ".");
     } else if (r.confine.length) {
@@ -924,7 +938,7 @@ html.js.motore-ko #nomotore{display:block}
     lim.push("Lo spasmo segue i criteri della p. 3482: una riduzione del lume ≥90% senza sintomi o senza ECG ischemico non è classificata, e il tool non la classifica.");
     lim.push("<b>Le prevalenze della Fig. 12 vengono da una popolazione selezionata</b> — il registro ILIAS, pazienti già inviati al test invasivo — e lo spasmo varia con la dose di acetilcolina, il protocollo" + pgs("p. 3480") + " e la popolazione: più frequente nei giapponesi e nei taiwanesi che negli europei" + pgs("p. 3481") + ".");
     lim.push("MRR &lt;2,7: soglia «considerata di recente»" + pgs("p. 3481") + ", assente dalla Fig. 13.");
-    lim.push("<b>Nessuna dose orale</b> nella fonte per i farmaci della Fig. 15, tranne il diltiazem ad alte dosi nella VSA severa" + pgs("p. 3483") + ": le altre dosi e il rene di tutti sono " + DV + ".");
+    lim.push("<b>Nessuna dose orale</b> nella fonte per i farmaci della Fig. 15, tranne il diltiazem ad alte dosi nella VSA severa" + pgs("p. 3483") + ": le altre dosi e il rene sono " + DV + ", tranne il rene di ranolazina, trimetazidina e ivabradina e la dose della trimetazidina, che vengono dalle loro schede tecniche. <b>Lo strumento non chiede clearance, fegato né frequenza cardiaca</b>: vanno guardati prima di dare quei tre farmaci.");
     lim.push("Il tool presuppone l'angina: il test è raccomandato nei pazienti con sintomi persistenti nonostante la terapia e con qualità di vita scarsa " + corPill("I", "B") + pgs("Rec. Table 25, p. 3485") + ".");
     if (r.epicardio.stato === "manca" || r.epicardio.stato === "discordante") lim.push("<b>Per questo paziente:</b> la malattia epicardica non è esclusa, e gli endotipi sono provvisori.");
     if (s.washout === "no") lim.push("<b>Per questo paziente:</b> acetilcolina senza washout di 24 ore — fuori dal protocollo della Fig. 14.");
